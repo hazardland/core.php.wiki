@@ -1,7 +1,7 @@
 # Defining locales
-You can define locales in ```/app/before.php``` as it is included before ```App::run()```. Defining locales in ```/app/config/[env]/config.php``` is not good idea because you might have ```/app/config/localhost/config.php``` and also ```/app/config/production/config.php``` and you will have add same lines of code for locale definitions in both files however in some scenarios you can behave like that also but prefered file for locale definition is ```/app/before.php```.
+You can define locales in ```/app/before.php``` as it is included before ```App::run()```. Defining locales in ```/app/config/[env]/config.php``` is not good idea because you might have ```/app/config/localhost/config.php``` and ```/app/config/production/config.php``` and you will have add same lines of code for locale definitions in both files however in some scenarios you can behave like that also but prefered file for locale definition is ```/app/before.php```.
 
-To define locale use ```App::addLocale()```:
+To define locale use ```App::addLocale($locale)```:
 ```php
 # /app/before.php
 App::addLocale('en');
