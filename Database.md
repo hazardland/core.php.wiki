@@ -1,5 +1,5 @@
 # Configuration
-In ```/config/[env]/config.php``` we define database connection:
+In ```/app/config/[env]/config.php``` we define database connection:
 ```php
 Database::add (
     'mysql:host=127.0.0.1;dbname=test;charset=utf8', //dsn
@@ -47,4 +47,35 @@ catch (\PDOException $e)
 ```
 
 # Handling multiple connections
-In config file ```/config/[env]/
+You can have more than one database connections at once of course for this in config file ```app/config/[env]/config.php```:
+```php
+Database::add (
+    'mysql:host=dbhost1;dbname=test;charset=utf8', //dsn
+    'root', //user
+    '', //password
+    [\PDO::ATTR_ERRMODE=>\PDO::ERRMODE_EXCEPTION, \PDO::ATTR_EMULATE_PREPARES=>false], //options
+    'db1' //name
+);
+
+Database::add (
+    'mysql:host=dbhost2;dbname=test;charset=utf8', //dsn
+    'root', //user
+    '', //password
+    [\PDO::ATTR_ERRMODE=>\PDO::ERRMODE_EXCEPTION, \PDO::ATTR_EMULATE_PREPARES=>false], //options
+    'db2' //name
+);
+```
+Later you can access them by:
+
+```php
+Database::get('db1')->query(...);
+Database::get('db2')->query(...);
+```
+
+By default first added connection is default and does not need to specify name in ```Database::get()``` so in this case ```Database::get('db1')``` returns same connections as just ```Database::get()```.
+
+To set another default database:
+```php
+Database::setDefault('db2');
+Database::get(); //now it returns db2 if name is not specified
+```
