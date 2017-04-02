@@ -93,7 +93,28 @@ Will generate url ```/foo/value1/value2``` for named route ```foo```.
 
 # Generating URLs to routes
 
+```Route::url()``` generates URL to route. Typical URL contains locale code and path of route:
+```[lang]/[path/to/route]```. Note that if app has not defined a locale than route urls will not contain locale part. ```Route::url()``` automatically prepends active locale to url and you must not include it in route path. 
+
 ```Route::url($path)```
+```php
+    # foo/{bar}/{baz}
+    Route::url('foo/value1/value2');
+```
+
 ```Route::url($name,$args)```
+```php
+    # foo/{bar}/{baz}
+    Route::url('foo',['bar'=>'value1','foo'=>'value2']);
+```
 ```Route::url($name,$args,$locale)```
+```php
+   # foo/{bar}/{baz}
+   Route::url('foo',['bar'=>'value1','foo'=>'value2'],'en');
+```
+
 ```Route::url($name,$locale)```
+```php
+    # foo/{bar}/{baz}
+    Route::url('foo/value1/value2','en');
+```
