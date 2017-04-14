@@ -60,7 +60,7 @@ Custom pattern
 # Routing to controllers
 ```php
 #file: /app/src/Controller/fooController.php
-namespace \App;
+namespace \App\Controller;
 
 class fooController
 {
