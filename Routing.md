@@ -5,7 +5,7 @@ Routing is done in the manner of Laravel to minimize learning curve. The simples
 ```php
 Route::add('foo',function(){
 });
-Route::add('foo','Controller@method'); //Controller will be searched under \App namespace
+Route::add('foo','MyController@method'); //MyController will be searched under \App\Controller namespace
 ```
 You can define route input parameters in route path string using ```{``` and ```}``` symbols:
 ```php
